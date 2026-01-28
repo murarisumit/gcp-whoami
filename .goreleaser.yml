@@ -1,0 +1,74 @@
+# GoReleaser configuration
+# Documentation: https://goreleaser.com
+
+before:
+  hooks:
+    - go mod tidy
+    - go mod download
+
+builds:
+  - id: gcp-whoami
+    binary: gcp-whoami
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+
+archives:
+  - id: gcp-whoami
+    format: tar.gz
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- .Version }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else if eq .Arch "386" }}i386
+      {{- else }}{{ .Arch }}{{ end }}
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - README.md
+      - LICENSE
+
+checksum:
+  name_template: 'checksums.txt'
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^chore:'
+      - '^ci:'
+
+release:
+  github:
+    owner: murarisumit
+    name: gcp-whoami
+  draft: false
+  prerelease: auto
+
+brews:
+  - name: gcp-whoami
+    homepage: https://github.com/murarisumit/gcp-whoami
+    description: "Show GCP identity (like aws sts get-caller-identity)"
+    license: MIT
+    folder: Formula
+    repository:
+      owner: murarisumit
+      name: homebrew-tap
+    commit_author:
+      name: goreleaserbot
+      email: bot@goreleaser.com
+    test: |
+      system "#{bin}/gcp-whoami", "--version"
