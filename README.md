@@ -52,7 +52,7 @@ gcp-whoami
 **Example Output:**
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-GCP Identity (like aws sts get-caller-identity)
+GCP Identity
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ✓ User:          user@example.com
 ✓ Project:       my-gcp-project
@@ -71,7 +71,7 @@ gcp-whoami -v
 **Example Output:**
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-GCP Identity (like aws sts get-caller-identity)
+GCP Identity
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ✓ User:          user@example.com
 ✓ Project:       my-gcp-project
@@ -120,6 +120,8 @@ gcp-whoami --json --verify
 |------|-------|-------------|
 | `--verify` | `-v` | Verify that impersonation works by attempting to get an access token |
 | `--json` | `-j` | Output identity information as JSON |
+| `--no-color` | | Disable colored output (useful for CI/CD) |
+| `--quiet` | `-q` | Suppress decorative output (borders and tips) |
 | `--version` | | Display the version number |
 
 ## What It Shows
